@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory & Order Tracking Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">🏭 ADITYA'S INVENTORY .CO <div class="IN"></div></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#inventory">Inventory</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#orders">Orders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reports">Reports</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Inventory Section -->
+    <section id="inventory" class="p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>📦 Inventory</h2>
+            <button class="btn btn-primary shadow" data-bs-toggle="modal" data-bs-target="#addInventoryModal">+ Add Product</button>
+        </div>
+        <table class="table table-hover table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Product Name</th>
+                    <th>Stock</th>
+                    <th>Reorder Level</th>
+                </tr>
+            </thead>
+            <tbody id="inventoryTable"></tbody>
+        </table>
+    </section>
+
+    <!-- Orders Section -->
+    <section id="orders" class="p-4 bg-light">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>🛒 Orders</h2>
+            <button class="btn btn-success shadow" data-bs-toggle="modal" data-bs-target="#placeOrderModal">+ Place Order</button>
+        </div>
+        <table class="table table-hover table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+            <tbody id="ordersTable"></tbody>
+        </table>
+    </section>
+
+    <!-- Reports Section -->
+    <section id="reports" class="p-4">
+        <h2>📊 Reports</h2>
+        <div class="row text-center">
+            <div class="col-md-4">
+                <div class="report-card bg-primary text-white p-4 rounded shadow">
+                    <h4>Total Products</h4>
+                    <p id="totalProducts" class="fs-3">0</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="report-card bg-danger text-white p-4 rounded shadow">
+                    <h4>Low Stock Items</h4>
+                    <p id="lowStock" class="fs-3">0</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="report-card bg-warning text-dark p-4 rounded shadow">
+                    <h4>Pending Orders</h4>
+                    <p id="pendingOrders" class="fs-3">0</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Inventory Modal -->
+    <div class="modal fade" id="addInventoryModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Add New Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="productName" class="form-control mb-3" placeholder="Product Name">
+                    <input type="number" id="productStock" class="form-control mb-3" placeholder="Stock">
+                    <input type="number" id="reorderLevel" class="form-control" placeholder="Reorder Level">
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary" onclick="addProduct()">Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Place Order Modal -->
+    <div class="modal fade" id="placeOrderModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">Place Order</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="customerName" class="form-control mb-3" placeholder="Customer Name">
+                    <select id="orderProduct" class="form-control mb-3"></select>
+                    <input type="number" id="orderQuantity" class="form-control" placeholder="Quantity">
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-success" onclick="placeOrder()">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
